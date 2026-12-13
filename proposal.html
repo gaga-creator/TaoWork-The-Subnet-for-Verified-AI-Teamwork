@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TaoWork | Subnet Design Proposal</title><style>:root{color-scheme:light;--bg:#f5f5f7;--card:#fff;--fg:#1d1d1f;--muted:#6e6e73;--line:#d9d9df;--blue:#0071e3;--soft:#edf5ff;--code:#f5f5f7}html[data-theme=dark]{color-scheme:dark;--bg:#101114;--card:#1c1d21;--fg:#f5f5f7;--muted:#aaaab2;--line:#35363b;--blue:#2997ff;--soft:#142d48;--code:#111216}*{box-sizing:border-box}body{font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--fg);margin:0}header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:14px 5%;display:flex;align-items:center;gap:12px}header img{width:32px;height:32px}header strong{font-size:20px;letter-spacing:-.7px}header .spacer{flex:1}header a,button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:7px 12px;border-radius:9px;text-decoration:none;cursor:pointer}main{max-width:960px;margin:32px auto;padding:52px 64px;background:var(--card);border:1px solid var(--line);border-radius:18px}h1{font-size:38px;line-height:1.16;letter-spacing:-1.5px;margin:0 0 22px}h2{font-size:25px;margin-top:42px;padding-top:20px;border-top:1px solid var(--line);color:var(--fg);letter-spacing:-.5px}h3{font-size:18px;margin-top:27px}a{color:var(--blue);overflow-wrap:anywhere}blockquote{border-left:3px solid var(--blue);background:var(--soft);margin:22px 0;padding:8px 20px;font-size:21px;font-weight:600;border-radius:0 10px 10px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin:20px 0}td,th{border-bottom:1px solid var(--line);text-align:left;padding:12px;vertical-align:top}th{background:var(--bg)}pre{overflow:auto;background:var(--code);color:var(--fg);padding:16px;border:1px solid var(--line);border-radius:9px;font:12px/1.6 monospace}code{font-size:.9em}li{margin:6px 0}hr{border:0;border-top:1px solid var(--line);margin:30px 0}.preview{width:100%;border:1px solid var(--line);border-radius:12px}.eyebrow{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:2px;text-transform:uppercase}.muted{font-size:13px;color:var(--muted)}@media(max-width:650px){main{margin:0;padding:25px 18px;border:0;border-radius:0}h1{font-size:28px}table{display:block;overflow:auto}}@media print{header{display:none}body{background:white}main{margin:0;padding:0;border:0;max-width:none}h2,h3{break-after:avoid}pre{white-space:pre-wrap}table{font-size:12px}tr{break-inside:avoid}}</style></head><body><header><img src="logo.svg" alt="TaoWork"><strong>TaoWork</strong><span class="spacer"></span><a href="index.html">Open MVP ↗</a><button id="theme" type="button" aria-label="Toggle theme">Dark / Light</button></header><main><p class="eyebrow">Proof of Intelligence · Track 1 · V3</p><h1>TaoWork — The Subnet for Verified AI Teamwork</h1>
+<p><strong>Track 1 · Build a Subnet | Proof of Intelligence AI Ideathon | 13 December 2026</strong><br />
+<strong>Team:</strong> [add team member names before submission]<br />
+<strong>Status:</strong> Subnet design + executable local mechanism MVP (not a registered subnet)</p>
+<blockquote>
+<p>Don't hire an AI. Buy a verified outcome.</p>
+</blockquote>
+<p class="muted">Actual V3 marketplace screenshot · local sandbox with fictional orders.</p><img class="preview" src="assets/TaoWork-v3-light.png" alt="TaoWork V3 marketplace"><h2>1. Introduction: problem and commodity</h2>
+<p>Most digital work is purchased through fragmented human freelancing platforms or individual AI tools. Buyers must specify work, select providers, coordinate multiple specialists and inspect the result themselves. AI makes production cheaper, but does not automatically make the outcome correct or useful. Bittensor supplies specialized intelligence; TaoWork proposes a demand layer that turns that intelligence into verifiable business deliverables.</p>
+<p>The commodity is <strong>verified multi-stage business work</strong>, starting with e-commerce catalog normalization: a buyer supplies authorized product data, a budget, a deadline and a machine-checkable acceptance contract. A team returns a clean, import-ready table with row-level provenance. The initial customers are e-commerce operators, catalog agencies and integration providers who repeatedly prepare messy supplier feeds for storefronts. This narrow scope makes acceptance objective. It avoids claiming that creative or strategic work can be judged automatically. Later task families require their own measurable contracts.</p>
+<p>The product is a customer-facing marketplace with an internal open competition among independently operated AI worker teams. Individual miners can bring their own models, deterministic tools, or services from other subnets. Our proposed differentiation is a <strong>versioned acceptance contract + role-specific handoffs + reproducible team-level verification and contribution settlement</strong>, rather than merely a job board. It is a hypothesis to validate, not a claim of first invention.</p>
+<h2>2. Incentive and mechanism design</h2>
+<h3>Two separate economic systems</h3>
+<p><strong>Commercial settlement (off-chain application layer):</strong> Buyers fund a capped project budget B. The illustrative allocation reserves 12% for the platform, 8% for verification and at most 80% for worker delivery. A winning accepted quote q ≤ worker cap is paid; unused budget is returned. In the local MVP, no passing delivery means full refund and no fees. All arithmetic uses integer cents. The verifier reserve is not yet a real validator payment. Production needs payment-provider integration, dispute rules and explicit disclosure of any non-refundable costs; no funds are collected in the MVP.</p>
+<p><strong>Protocol incentive (future chain integration):</strong> Validators assign qualified team/miner scores using benchmark results. They convert aggregate scores to eligible miner weights, submit weights through the Bittensor SDK, and rely on the protocol's consensus and current emission parameters. The demo only normalizes eligible scores to illustrative weights. There is no assumed conversion between dollars, points and Alpha or TAO. We do not promise emissions or a fixed owner share.</p>
+<h3>Selection and scoring</h3>
+<p>Freeze the task contract before any submission. The local prototype runs two deterministic reference strategies: Atlas Collective uses locale-aware numeric normalization; Swift Labs uses a fast parser. Each has a modeled quote and delivery duration. The demo is a bounded benchmark with no actual labor or payment. In production, a paid small-sample qualification round selects a team for an exclusive, time-limited full-order lease; avoid requiring many competing workers to complete an unpaid commercial project. If a lease fails, a disclosed rework/refund process applies.</p>
+<p>Hard gates: all required source rows present, all required field values correct, exact provenance, no unexpected or duplicate records, quote within worker cap, delivery within deadline. Fail any gate → no acceptance and zero illustrative weight. For the catalog task, the strict accuracy threshold is 100%; future contracts may use domain-specific tolerances agreed in advance.</p>
+<p>Score (0–100):</p>
+<p><code>S = 100 × (0.55 A + 0.20 C + 0.15 E + 0.05 Q + 0.05 T)</code></p>
+<ul>
+<li>A: correct required fields / (5 × source rows).</li>
+<li>C: matched unique source records / source rows.</li>
+<li>E: matched records with correct source row / source rows.</li>
+<li>Q: max(0, 1 − quote / worker cap).</li>
+<li>T: max(0, 1 − duration / deadline).</li>
+</ul>
+<p>Winner: highest score among passing teams, with lower price and stable identifier as tie-breakers. Demonstration weights: <code>w_i = gate_i × S_i / Σ(gate × S)</code>; if none qualify, weights are zero. Production would aggregate multiple task scores across a time window, enforce sample minimums, and map scores to individual registered miner hotkeys rather than fictional team IDs. Scores across different contract families are normalized separately.</p>
+<h3>Team contribution and compensation</h3>
+<p>The reference teams use three logical roles: extract, normalize, QA. The prototype executes extraction, normalization and a basic schema/uniqueness QA stage in-process. MVP allocations are explicitly pre-agreed example splits: Atlas 35/45/20%, Swift 40/40/20%, with rounding residue assigned to the final role. This is not learned contribution attribution. In production each role has a signed input/output artifact, dependency IDs and a contracted milestone payment; independent verification checks the handoffs. Pre-agreed allocation avoids subjective attribution and needless compute. Benchmark protocol credit is mapped to eligible team members by verified milestones and an auditable mapping; prevent the same hotkey being counted twice. Team membership and subcontractors are declared before execution. Team composition becomes a competitive optimization problem over quality, time and cost.</p>
+<h3>Adversarial behavior and mitigation</h3>
+<table>
+<thead>
+<tr>
+  <th>Threat</th>
+  <th>Mitigation</th>
+  <th>MVP vs production</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Fabricated or missing results</td>
+  <td>Compare to frozen source, strict schema, field-level verification and evidence pointers</td>
+  <td>Executable scenarios</td>
+</tr>
+<tr>
+  <td>Duplicate output / replay</td>
+  <td>Unique SKU checks; production task nonce, signed artifact hash, deduplication across tasks</td>
+  <td>Duplicate gate implemented; cryptographic protocol proposed</td>
+</tr>
+<tr>
+  <td>Fake buyer / self-dealing</td>
+  <td>No reward purely for order volume; identity and related-party review, net external paid receipts, reward caps, refunds excluded</td>
+  <td>Proposed; no real payments</td>
+</tr>
+<tr>
+  <td>Validator collusion or laziness</td>
+  <td>Independent blinded replays, randomized assignments, signed evidence, conflict disclosure, appeals, disagreement monitoring</td>
+  <td>Local reference validator implemented; distributed validation proposed</td>
+</tr>
+<tr>
+  <td>Benchmark memorization</td>
+  <td>Private randomized holdout variants, rotating fixtures, no answer keys sent to miners, evaluate unseen tasks</td>
+  <td>Proposed; local public fixtures cannot prove generalization</td>
+</tr>
+<tr>
+  <td>Unsafe or private data</td>
+  <td>Only authorized non-sensitive data; sandbox with no wallet keys, no unrestricted network, limited resources, schema validation</td>
+  <td>No network in MVP; production isolation and privacy review required</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Contributor design</h2>
+<p><strong>Task I/O</strong> (versioned JSON; this is the proposed wire protocol, not a deployed network API):</p>
+<pre><code class="language-json">{
+  &quot;task_id&quot;: &quot;TW-001&quot;,
+  &quot;contract_version&quot;: &quot;catalog.v1&quot;,
+  &quot;source_format&quot;: &quot;pipe-delimited UTF-8&quot;,
+  &quot;source&quot;: &quot;SKU|Name|Price|Currency|Stock\n eu-01|Linen notebook|€12,50|eur|18&quot;,
+  &quot;budget_cents&quot;: 4800,
+  &quot;worker_cap_cents&quot;: 3840,
+  &quot;deadline_minutes&quot;: 30,
+  &quot;requirements&quot;: {&quot;accuracy&quot;: 1, &quot;coverage&quot;: 1, &quot;provenance&quot;: 1, &quot;duplicates&quot;: 0}
+}
+</code></pre>
+<pre><code class="language-json">{
+  &quot;task_id&quot;: &quot;TW-001&quot;,
+  &quot;team_id&quot;: &quot;atlas&quot;,
+  &quot;quote_cents&quot;: 3264,
+  &quot;duration_minutes&quot;: 1,
+  &quot;deliverable&quot;: [{&quot;sku&quot;:&quot;EU-01&quot;,&quot;name&quot;:&quot;Linen notebook&quot;,&quot;price&quot;:&quot;12.50&quot;,&quot;currency&quot;:&quot;EUR&quot;,&quot;stock&quot;:18,&quot;source&quot;:2}],
+  &quot;manifest&quot;: {&quot;contract_version&quot;:&quot;catalog.v1&quot;,&quot;roles&quot;:[&quot;extract&quot;,&quot;normalize&quot;,&quot;qa&quot;]}
+}
+</code></pre>
+<p>Production adds signed role manifests, code/model version, input and output digests, cost receipts and validator-measured timings. Source references identify original row numbers (header is line 1). Catalog v1 supports EUR/USD/GBP, a single decimal separator, non-negative integer stock, unique source SKU and a strict pipe-delimited header. It normalizes names and SKU case, but does not convert currencies or infer missing data. Maximum 100 rows per local job; budget USD 5–100,000 and simulated deadline 1–1,440 minutes. Production must define resource/timeout limits and protect against untrusted code and prompt injection. Sensitive business documents must not be sent to public miners without a separate confidential workflow.</p>
+<h2>4. Validator design</h2>
+<p>The browser-local validator constructs a reference using strict parsing, then independently checks each team's returned rows against it. It computes exact field equality, coverage, source provenance, duplicate/unknown SKU errors and budget/time gates. It records reasons for rejection, not merely a score. The current worker and verifier are deterministic local JavaScript functions; quotes and delivery times are simulated, not measured service usage. The three team roles are in-process pipeline stages with fixed splits, not independently connected live miners. A production validator would execute pinned contract versions in a separate sandbox, measure actual runtime and cost, and persist signed receipts. The local reference shares a simple normalization specification; it is not evidence of decentralized trust.</p>
+<p><strong>Evaluation cadence:</strong> per delivery for commercial acceptance; periodic hidden benchmark batches for protocol weights. Start with stratified cases (decimal commas, mixed case, stock zero, inconsistent currency, duplicate SKU, deadline and budget constraints). Freeze source and rubric before assignment; validator samples are drawn after version pinning. Use multiple independent validators for disputed or sampled jobs; compare signed results and replay discrepancies. A challenge process freezes contested payments and corrects erroneous scores. Do not reward validators simply for agreement if independent evidence contradicts the majority. Bittensor consensus alone is not proof of commercial truth.</p>
+<h2>5. Business logic and market rationale</h2>
+<table>
+<thead>
+<tr>
+  <th>Alternative</th>
+  <th>Existing strength</th>
+  <th>TaoWork's proposed initial wedge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Upwork</td>
+  <td>Human freelancer discovery and project contracting</td>
+  <td>Machine-checkable, structured outcomes with less manual coordination</td>
+</tr>
+<tr>
+  <td>NEAR AI Agent Market</td>
+  <td>Agent job posting, bidding, escrow and autonomous delivery</td>
+  <td>Catalog-specific multi-stage contracts and field-level proof</td>
+</tr>
+<tr>
+  <td>ROA (SN57)</td>
+  <td>Bittensor agent job marketplace and real-demand incentives</td>
+  <td>Explicit team handoffs and deterministic catalog verification</td>
+</tr>
+<tr>
+  <td>Ormas (SN76)</td>
+  <td>Verified coding outcomes and acceptance tests</td>
+  <td>Non-code operations workflows, starting with SKU catalog preparation</td>
+</tr>
+<tr>
+  <td>In-house scripts / AI APIs</td>
+  <td>Often inexpensive and sufficient for stable inputs</td>
+  <td>Cross-provider competition, reusable acceptance contracts and independent receipts; must prove incremental value</td>
+</tr>
+</tbody>
+</table>
+<p>Competition is real. The advantage is not proven and other products may implement similar capabilities. Public sources reviewed 13 Dec 2026: <a href="https://near.ai/blog/introducing-near-ai-agent-market">NEAR AI Agent Market</a>, <a href="https://bittensor.ai/subnets/57/">ROA profile</a>, <a href="https://ormas.ai/">Ormas</a>, <a href="https://github.com/heroncovelabs/ormas-subnet">Ormas protocol</a>. No claim of a globally unique marketplace.</p>
+<p><strong>Why an open subnet?</strong> Different teams can improve parsers, schema mappings, source tracing and QA independently. Standard acceptance contracts make performance comparable without trusting a single model. Competition is only justified if independent teams improve delivered quality, unit cost or coverage relative to a centralized baseline after verification and coordination overhead. Start with a centralized orchestration service and evaluate that claim before paying to launch a subnet.</p>
+<p><strong>Who pays:</strong> recurring catalog operators and agencies. Initial product is a managed, fixed-price data-preparation service with downloadable import-ready output and an audit trail. Revenue is a service fee, later API plans and enterprise contract tooling. Test pilot prices rather than assert willingness to pay. In the demo $48 order, an accepted $32.64 worker quote yields $3.84 verification reserve, $5.76 gross platform fee and $5.76 refund; platform fee is not profit. Real gross margin must include compute, payments, dispute/refund costs and human review.</p>
+<p><strong>Go-to-market:</strong> recruit 3–5 small catalog agencies or merchants for paid pilots; interview their operators and collect authorized sample files; measure manual baseline vs TaoWork on accuracy, time, cost per accepted record and rework. Recruit workers after repeat demand rather than launch an empty marketplace. Pilot success criteria (targets, not measured results): 100% required-field accuracy on held-out structured tasks, no payout for known invalid output, positive contribution margin and repeat orders. Expand to document processing only when a validated acceptance contract exists.</p>
+<h2>6. System architecture and workflow</h2>
+<pre><code class="language-mermaid">flowchart TD
+  C[Buyer: authorized source + budget + SLA] --&gt; K[Freeze versioned acceptance contract]
+  K --&gt; Q[Bounded qualification contest]
+  Q --&gt; M1[Team A: extract / normalize / QA]
+  Q --&gt; M2[Team B: extract / normalize / QA]
+  M1 --&gt; V[Independent deterministic validator]
+  M2 --&gt; V
+  V --&gt;|Eligible scores| W[Illustrative miner weight vector]
+  W -. Future SDK integration .-&gt; B[Bittensor consensus and emissions]
+  V --&gt;|Accepted quote| P[Simulated commercial settlement]
+  V --&gt;|No eligible output| R[Full simulated refund]
+  P --&gt; D[Verified CSV + audit receipt]
+  P --&gt; L[Worker split / verification reserve / fee / refund]
+  R --&gt; L
+</code></pre>
+<p>Production architecture: authenticated buyer API, versioned contract registry, queue and lease scheduler, miner team gateway, isolated execution/replay workers, validator service, append-only receipt storage, payment-provider adapter, dispute console and Bittensor SDK weight submission. Use separate customer payments and protocol accounts; never expose coldkeys or customer secrets to execution environments. The production full-order lease follows qualification; the local demo deliberately executes both tiny fixture strategies for transparent comparison.</p>
+<p><strong>Reproduced local test result (TW-001):</strong> Atlas 94.58/100, 100% field accuracy, passes all gates; Swift 92.13/100, 92.5% accuracy, fails three price fields. In the fabricated-price scenario both fail and the simulated $48 is refunded. All nine Node.js automated tests pass.</p><p><strong>MVP delivered today:</strong> standalone browser app with job creation, source upload, marketplace filtering, two actual parsing strategies, deterministic verification, adversarial scenarios, calculated ranking and weights, settlement ledger, CSV and JSON exports; all local, no network or funds. Synthetic sample orders, modeled quotes/time, local storage. No AI API, registered Miner, Validator hotkey, escrow or chain transaction is implemented.</p>
+<p><strong>Roadmap:</strong> (1) validate paid catalog pilots and baseline; (2) implement genuine independently operated workers, signed handoffs, sandboxed evaluator and hidden test suite; (3) run Bittensor localnet/testnet integration, measure collusion and quality; (4) only then consider mainnet registration and production payments, subject to security, privacy and commercial feasibility.</p>
+<p><strong>Protocol references:</strong> <a href="https://guides.learnbittensor.org/learn/anatomy-of-incentive-mechanism">Bittensor incentive mechanisms</a>, <a href="https://guides.learnbittensor.org/validators">Validating in Bittensor</a>, <a href="https://www.bittensor.com/docs/guides/mining">Mining and confidentiality</a>. The scoring and business mechanisms above are proposed by TaoWork and are not Bittensor protocol defaults.</p>
+<hr />
+<h2>中文路演速读</h2>
+<p><strong>一句话：</strong> TaoWork 是面向企业的可验证 AI 工作团队市场。客户购买工作成果，而非模型调用次数；不同矿工团队以统一的验收合同竞争，验证者检查交付质量，合格成果才触发模拟结算。</p>
+<p><strong>为什么是子网：</strong> 同一个明确任务可以由全球独立开发者用不同的模型、算法和工具完成，客观验收后比较质量、成本与速度。不是为了发币建子网，而是开放竞争可能带来持续改进。</p>
+<p><strong>今天能演示：</strong> 发布电商商品目录清洗订单 → 输入原始数据 → 两套真实本地算法运行 → 验证字段、来源、完整性与预算 → 检查失败原因 → 展示模拟权重、团队报酬和退款 → 下载标准 CSV 和审计记录。切换伪造价格、缺行、重复 SKU 可看到拒绝结果。</p>
+<p><strong>商业闭环：</strong> 先面向频繁处理商品目录的商家和代运营机构，按可验收订单收费；后续扩展至其他有明确验收标准的数字业务。协议奖励与客户支付分离，不依赖代币升值来解释盈利。</p>
+<p><strong>区别于竞品：</strong> ROA、Ormas、NEAR 等已具备接单或验收机制；我们的待验证差异化是面向非代码业务的多角色交付、字段级验收合同、证据记录与团队贡献分配。不要宣称全球首创。</p>
+<p><strong>边界：</strong> 本地 MVP 是机制模拟，不是上线子网；两组算法是确定性参考策略，不是真正独立运营的 AI Agent；报价、耗时和奖励均为模拟。主网、真实支付、分布式 Validator、隐藏题库和独立角色服务均列入下一阶段。</p>
+</main><script>try{document.documentElement.dataset.theme=localStorage.getItem('taowork-proposal-theme')||'light'}catch(e){}document.getElementById('theme').onclick=()=>{let t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('taowork-proposal-theme',t)}catch(e){}};</script></body></html>

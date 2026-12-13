@@ -1,0 +1,8 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const E=require('./engine');const run=(scenario='normal',text=E.fixtures.catalog,deadline=30)=>E.run({text,budget:48,deadline,scenario});
+test('locale-aware worker wins and amount conserved',()=>{let r=run();assert.equal(r.winner.id,'atlas');assert.equal(r.teams[1].gate,false);assert.equal(r.winner.output[0].price,'12.50');assert.equal(r.pay,3264);assert.equal(r.pay+r.fee+r.audit+r.refund,r.budget);assert.equal(r.allocation.reduce((s,x)=>s+x.cents,0),r.pay);assert.equal(r.weights[0].weight,1)});
+for(const s of ['fabrication','missing','duplicate'])test(s+' rejected and full refund',()=>{let r=run(s);assert.equal(r.winner,null);assert.equal(r.refund,r.budget);assert.equal(r.pay+r.fee+r.audit,0);assert.ok(r.weights.every(x=>x.weight===0));assert.ok(r.teams[0].errors.length)});
+test('both eligible on decimal-dot input, cheaper faster worker wins',()=>{let r=run('normal',E.fixtures.wholesale);assert.ok(r.teams.every(x=>x.gate));assert.equal(r.winner.id,'swift');assert.ok(Math.abs(r.weights.reduce((s,w)=>s+w.weight,0)-1)<1e-9)});
+test('deadline hard gate',()=>assert.equal(run('normal',E.fixtures.catalog,1).winner,null));
+test('invalid source rejected',()=>assert.throws(()=>run('normal','SKU|Name|Price|Currency|Stock\nX|Y|$1|EUR|0'),/currency mismatch/));
+test('duplicate input rejected',()=>assert.throws(()=>E.parse('SKU|Name|Price|Currency|Stock\nX|Y|1|USD|0\nx|Z|2|USD|1'),/duplicate/));
+test('worker over budget rejected',()=>{let ref=E.parse(E.fixtures.wholesale),out=ref.map(({raw,...r})=>r);assert.equal(E.verify(ref,out,41,40,1,10).gate,false)});

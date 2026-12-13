@@ -1,7 +1,7 @@
 # TaoWork — The Subnet for Verified AI Teamwork
 
 **Track 1 · Build a Subnet | Proof of Intelligence AI Ideathon | 13 December 2026**  
-**Team:** [add team member names before submission]  
+**Team:** Weijia LI; Yanlin HU  
 **Status:** V3 · Subnet design + executable local mechanism MVP (not a registered subnet)
 
 > Don't hire an AI. Buy a verified outcome.

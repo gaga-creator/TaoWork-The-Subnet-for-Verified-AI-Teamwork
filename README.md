@@ -16,11 +16,3 @@ Apple-inspired neutral surfaces, blue accents, original TaoWork monogram and fav
 
 ## Limits
 Two local deterministic strategy implementations; role shares pre-agreed, not distributed agents. Quotes and deadlines are modeled. Local verifier is not an independent network participant. Simulated USD, illustrative weights, no escrow, payments, wallets, SDK, registration, or emissions. Local storage is not tamper-proof. No real customer traction or measured cost savings. Only non-sensitive authorized source data should be used. The actual contract accepts 1–100 rows, pipe-separated header, EUR/USD/GBP, integer stock, price with dot or comma as decimal separator; no thousands separators or conversion. Production would implement paid qualifications and exclusive leases, private holdouts, sandboxed independent validation, signed receipts, secure backend and Bittensor integration. Do not use local test scores as on-chain rankings.
-
-## Publish for the Ideathon (GitHub Pages)
-1. Add real team member names in `proposal.md` and `proposal.html`.
-2. Create a public GitHub repository called `taowork`. Upload the contents of this folder (not the enclosing folder) to its main branch.
-3. Settings → Pages → Deploy from a branch → main → / (root) → Save.
-4. The Pages URL shown by GitHub is the MVP URL. Append `proposal.html` for the styled public proposal, or open `proposal.md` in the public repository for the Markdown version.
-5. Test both links in a private browser window. Submit the actual Pages URL, repository URL, proposal URL and optional deck.
-No API keys or live wallets are required. Public hosting has not been performed here.
